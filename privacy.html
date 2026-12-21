@@ -1,121 +1,585 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy — ClassicCalc | KBR Labs</title>
-  <meta name="description" content="Privacy Policy for ClassicCalc (com.kbrlabs.calc) developed by KBR Labs. Offline-first Android app with zero permissions and no data collection.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — KBR Labs</title>
+  <meta name="description" content="Privacy Policy for KBR Labs Android apps including Classic Calc (com.kbrlabs.calc). Zero ads, zero trackers, zero permissions, 100% offline." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0c0e12;
-      --surface: #151921;
-      --text: #f3f5f8;
-      --muted: #9aa4b5;
-      --accent: #ff9500;
-      --border: #252c38;
+      --bg: #F4F6FA;
+      --bg-elevated: #FFFFFF;
+      --bg-subtle: #EAEFF6;
+      --text: #1E2530;
+      --text-secondary: #5F6B7A;
+      --border: rgba(30, 37, 48, 0.09);
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 14px 36px rgba(15, 23, 42, 0.08);
+      --orange: #FF9500;
+      --blue: #1A73E8;
+      --green: #16A34A;
+      --glass: linear-gradient(90deg, #FFF3E0 0%, #FFFFFF 48%, #E8F2FF 100%);
+      --header-shadow: 0 4px 20px rgba(15, 23, 42, 0.07);
+      --radius-lg: 22px;
+      --radius-md: 14px;
     }
+
+    [data-theme="dark"] {
+      --bg: #0B101B;
+      --bg-elevated: #141C2B;
+      --bg-subtle: #1D283D;
+      --text: #F8FAFC;
+      --text-secondary: #9FB0C7;
+      --border: rgba(148, 163, 184, 0.16);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.52);
+      --glass: linear-gradient(90deg, #2A1B0A 0%, #0E2419 50%, #0C1E3A 100%);
+      --header-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+
+    h1, h2, h3, h4, .brand-name {
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-mesh::before,
+    .bg-mesh::after {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.15;
+    }
+
+    [data-theme="dark"] .bg-mesh::before,
+    [data-theme="dark"] .bg-mesh::after {
+      opacity: 0.24;
+    }
+
+    .bg-mesh::before {
+      top: -180px;
+      right: -120px;
+      background: radial-gradient(circle, var(--blue), transparent 70%);
+    }
+
+    .bg-mesh::after {
+      bottom: -200px;
+      left: -140px;
+      background: radial-gradient(circle, var(--orange), transparent 70%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .nav-container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
     header {
-      border-bottom: 1px solid var(--border);
-      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--header-shadow);
     }
-    .nav {
+
+    header::after {
+      content: "";
+      display: block;
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--orange) 0%, var(--green) 50%, var(--blue) 100%);
+    }
+
+    .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      height: 68px;
+      gap: 16px;
     }
-    .brand { font-weight: 700; color: var(--text); font-size: 1.05rem; }
-    main { padding: 36px 0 48px; }
-    .card {
-      background: var(--surface);
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand svg {
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.2));
+    }
+
+    [data-theme="dark"] .brand svg {
+      filter: drop-shadow(0 0 12px rgba(255, 149, 0, 0.28));
+    }
+
+    .brand-name {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #FF9500 0%, #16A34A 52%, #1A73E8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    [data-theme="dark"] .brand-name {
+      background: linear-gradient(90deg, #FFB84D 0%, #4ADE80 50%, #60A5FA 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--text); font-weight: 600; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 11px;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-    }
-    h1 { font-size: 1.9rem; margin-bottom: 6px; }
-    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
-    h2 { font-size: 1.18rem; margin: 22px 0 8px; color: var(--text); }
-    p, li { color: var(--muted); font-size: 0.96rem; margin-bottom: 10px; }
-    ul { padding-left: 20px; }
-    .highlight {
-      border-left: 3px solid var(--accent);
-      background: rgba(255, 149, 0, 0.08);
-      padding: 12px 16px;
-      border-radius: 6px;
+      background: var(--bg-elevated);
       color: var(--text);
-      margin-bottom: 18px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .back-btn:hover { transform: translateY(-1px); border-color: var(--blue); }
+
+    .theme-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(255, 149, 0, 0.45);
+      background: linear-gradient(135deg, rgba(255, 149, 0, 0.16), rgba(26, 115, 232, 0.16));
+      color: #D97706;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    [data-theme="dark"] .theme-btn {
+      background: linear-gradient(135deg, rgba(255, 184, 77, 0.22), rgba(96, 165, 250, 0.22));
+      border-color: rgba(255, 184, 77, 0.55);
+      color: #FDE047;
+      box-shadow: 0 0 14px rgba(255, 184, 77, 0.18);
+    }
+
+    .theme-btn:hover { transform: translateY(-1px); border-color: var(--blue); }
+
+    /* Page Header */
+    .page-hero {
+      padding: 48px 0 28px;
+      text-align: center;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(2rem, 4.6vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .page-hero h1 span {
+      background: linear-gradient(120deg, var(--orange), var(--blue), var(--green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .page-meta {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    /* Summary Highlight */
+    .summary-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--green);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .summary-card h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .summary-card p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    /* Policy Sections */
+    .policy-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-bottom: 40px;
+    }
+
+    .policy-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .policy-card h2 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-num {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--bg-subtle);
+      color: var(--blue);
+      font-size: 0.82rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .sec-num {
+      color: #60A5FA;
+    }
+
+    .policy-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .policy-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-card ul {
+      margin: 10px 0 6px 20px;
+      color: var(--text-secondary);
       font-size: 0.95rem;
     }
+
+    .policy-card li {
+      margin-bottom: 6px;
+    }
+
+    .policy-card strong {
+      color: var(--text);
+    }
+
+    .app-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .app-chip {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      color: var(--text);
+    }
+
+    .inline-link {
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    [data-theme="dark"] .inline-link {
+      color: #60A5FA;
+    }
+
+    .inline-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 24px 0 36px;
-      text-align: center;
+      padding: 32px 0 44px;
+      margin-top: 12px;
       font-size: 0.88rem;
-      color: var(--muted);
+      color: var(--text-secondary);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .page-hero { padding: 36px 0 22px; }
+      .policy-card, .summary-card { padding: 20px; }
     }
   </style>
 </head>
 <body>
+  <div class="bg-mesh" aria-hidden="true"></div>
+
   <header>
-    <div class="container nav">
-      <a href="index.html" class="brand">&larr; KBR Labs</a>
-      <a href="mailto:support.kbrlabs@gmail.com">Support</a>
+    <div class="nav-container nav-inner">
+      <a href="index.html" class="brand" aria-label="KBR Labs Home">
+        <!-- K, B, R Hexagons side-by-side attached horizontally -->
+        <svg width="82" height="34" viewBox="0 0 88 36" fill="none" aria-hidden="true">
+          <polygon points="16,2 29.86,10 29.86,26 16,34 2.14,26 2.14,10" fill="#FF9500"/>
+          <text x="16" y="23" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="14">K</text>
+          <polygon points="43.72,2 57.58,10 57.58,26 43.72,34 29.86,26 29.86,10" fill="#16A34A"/>
+          <text x="43.72" y="23" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="14">B</text>
+          <polygon points="71.44,2 85.3,10 85.3,26 71.44,34 57.58,26 57.58,10" fill="#1A73E8"/>
+          <text x="71.44" y="23" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="14">R</text>
+        </svg>
+        <span class="brand-name">Labs</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html#apps">Apps</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="privacy.html" class="active">Privacy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="index.html" class="back-btn">← Home</a>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">◐</button>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <article class="card">
-      <h1>Privacy Policy for ClassicCalc</h1>
-      <p class="meta">Developer: KBR Labs &middot; Package: <code>com.kbrlabs.calc</code> &middot; Effective Date: December 21, 2026</p>
-
-      <div class="highlight">
-        ClassicCalc is an offline-first calculator. It requests zero Android permissions, contains no ads or analytics, and does not collect, transmit, or sell any personal data.
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Privacy <span>Policy</span></h1>
+        <div class="page-meta">
+          <span class="pill"><span class="pill-dot"></span> Zero Data Collection</span>
+          <span>Effective Date: December 21, 2026</span>
+        </div>
       </div>
+    </section>
 
-      <h2>1. Information We Collect</h2>
-      <p>KBR Labs does not collect any personal or non-personal information from users of ClassicCalc. You do not need to create an account or provide a name, email address, phone number, location, or payment information to use the app.</p>
+    <section>
+      <div class="container">
+        <div class="summary-card">
+          <h2>The Short Version</h2>
+          <p>
+            <strong>KBR Labs does not collect, store, track, or share your personal data.</strong>
+            Our Android apps are designed to work 100% offline directly on your device—with no ads, no analytics SDKs, no account sign-ins, and zero unnecessary permissions.
+          </p>
+        </div>
 
-      <h2>2. Android Permissions</h2>
-      <p>ClassicCalc declares no Android permissions in its app manifest, including no internet, storage, camera, microphone, contacts, or location permissions. Because the app does not request internet access, data cannot be sent from the app to external servers.</p>
+        <div class="policy-stack">
+          <article class="policy-card">
+            <h2><span class="sec-num">1</span> Scope &amp; Covered Apps</h2>
+            <p>
+              This Privacy Policy applies to all mobile applications published by <strong>KBR Labs</strong> and to our official website at
+              <a href="https://kbrlabs-official.github.io/" class="inline-link">kbrlabs-official.github.io</a>.
+            </p>
+            <div class="app-chip-list">
+              <span class="app-chip">Classic Calc (com.kbrlabs.calc)</span>
+              <span class="app-chip">All Future KBR Labs Offline Apps</span>
+            </div>
+          </article>
 
-      <h2>3. Local Data Storage</h2>
-      <p>Your app preferences (such as theme, number format, decimal precision, sound, and haptic feedback settings) and calculation history are stored strictly on your device in local app storage. You can delete this data at any time by clearing history inside the app, clearing the app's storage in Android Settings, or uninstalling ClassicCalc.</p>
+          <article class="policy-card">
+            <h2><span class="sec-num">2</span> Information We Collect</h2>
+            <p>
+              <strong>We collect no personal or non-personal information from our apps.</strong> Specifically:
+            </p>
+            <ul>
+              <li>No names, email addresses, phone numbers, or account credentials are requested inside our apps.</li>
+              <li>No device identifiers, IP addresses, location data, crash logs, or usage analytics are transmitted.</li>
+              <li>No third-party advertising networks or tracking SDKs are included in our builds.</li>
+            </ul>
+          </article>
 
-      <h2>4. Clipboard Usage</h2>
-      <p>ClassicCalc allows you to copy and paste expressions inside the input display using standard Android controls. The clipboard is only accessed when you explicitly initiate Copy or Paste; the app does not read clipboard contents in the background.</p>
+          <article class="policy-card">
+            <h2><span class="sec-num">3</span> Permissions &amp; Offline Operation</h2>
+            <p>
+              <strong>Classic Calc</strong> (<code>com.kbrlabs.calc</code>) requests <strong>zero Android permissions</strong>—not even internet access. All calculations, conversions, and tool operations happen strictly on your device.
+            </p>
+            <p>
+              If any future KBR Labs app ever requires a device permission for a core feature, it will be clearly disclosed in the app listing and updated in this policy before release.
+            </p>
+          </article>
 
-      <h2>5. Advertising &amp; Third-Party Services</h2>
-      <p>ClassicCalc contains no advertising SDKs, analytics trackers, crash-reporting services, or third-party data-collection libraries.</p>
+          <article class="policy-card">
+            <h2><span class="sec-num">4</span> On-Device Storage</h2>
+            <p>
+              App preferences (such as dark/light theme selection, number formatting style, or local calculation history) are saved strictly inside your device's private app storage. KBR Labs cannot access this data, and uninstalling the app removes it completely.
+            </p>
+          </article>
 
-      <h2>6. Children&rsquo;s Privacy</h2>
-      <p>ClassicCalc is suitable for all ages and does not collect personal information from anyone, including children under 13.</p>
+          <article class="policy-card">
+            <h2><span class="sec-num">5</span> Children's Privacy (All Ages)</h2>
+            <p>
+              Because KBR Labs apps collect zero data, show no advertisements, and contain no social or user-generated content, they are safe for users of <strong>all ages</strong>, including children under 13.
+            </p>
+          </article>
 
-      <h2>7. Changes to This Policy</h2>
-      <p>If future versions of ClassicCalc introduce features that affect privacy, KBR Labs will update this policy page and revise the effective date above before or alongside that release.</p>
+          <article class="policy-card">
+            <h2><span class="sec-num">6</span> Third-Party Platforms &amp; Support Emails</h2>
+            <p>
+              When you download our apps through a third-party platform (such as Uptodown or GitHub) or visit our YouTube channel, those platforms operate under their own privacy policies.
+            </p>
+            <p>
+              If you voluntarily email us at <a href="mailto:support.kbrlabs@gmail.com" class="inline-link">support.kbrlabs@gmail.com</a> for support or feedback, we use your email address solely to respond to your message and never sell or share it with third parties.
+            </p>
+          </article>
 
-      <h2>8. Contact Us</h2>
-      <p>If you have questions about this Privacy Policy or ClassicCalc, contact KBR Labs:</p>
-      <ul>
-        <li>Email: <a href="mailto:support.kbrlabs@gmail.com">support.kbrlabs@gmail.com</a></li>
-        <li>Website: <a href="https://kbrlabs-official.github.io">https://kbrlabs-official.github.io</a></li>
-        <li>YouTube: <a href="https://www.youtube.com/@KBRLabsOfficial" target="_blank" rel="noopener">https://www.youtube.com/@KBRLabsOfficial</a></li>
-      </ul>
-    </article>
+          <article class="policy-card">
+            <h2><span class="sec-num">7</span> Changes to This Policy</h2>
+            <p>
+              We may update this Privacy Policy as KBR Labs releases new apps or features. Any changes will be posted on this page with an updated effective date.
+            </p>
+          </article>
+
+          <article class="policy-card">
+            <h2><span class="sec-num">8</span> Contact Us</h2>
+            <p>
+              If you have any questions about this Privacy Policy or any KBR Labs app, reach out anytime:
+            </p>
+            <ul>
+              <li><strong>Developer:</strong> KBR Labs</li>
+              <li><strong>Email:</strong> <a href="mailto:support.kbrlabs@gmail.com" class="inline-link">support.kbrlabs@gmail.com</a></li>
+              <li><strong>Website:</strong> <a href="https://kbrlabs-official.github.io/" class="inline-link">https://kbrlabs-official.github.io/</a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <div class="container">
-      <p>&copy; 2026 KBR Labs &middot; <a href="index.html">Home</a></p>
+    <div class="nav-container footer-inner">
+      <div>© <span id="year"></span> KBR Labs. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://youtube.com/@KBRLabsOfficial" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://github.com/KBRLabs-official" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:support.kbrlabs@gmail.com">support.kbrlabs@gmail.com</a>
+      </div>
     </div>
   </footer>
+
+  <script>
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem("kbr-theme");
+    if (savedTheme) root.setAttribute("data-theme", savedTheme);
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("kbr-theme", next);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
